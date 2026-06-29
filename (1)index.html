@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise 💙</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffb6d9,#ffd8eb,#ffeef7);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+text-align:center;
+animation:pop .8s;
+}
+
+@keyframes pop{
+
+0%{
+transform:scale(.7);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+h1{
+color:#ff1493;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+button{
+
+padding:14px 28px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+background:#ff1493;
+color:white;
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+input{
+
+width:100%;
+padding:15px;
+border-radius:15px;
+border:2px solid hotpink;
+font-size:18px;
+text-align:center;
+margin:20px 0;
+
+}
+
+.error{
+
+color:red;
+font-weight:bold;
+
+}
+
+#letter{
+
+background:linear-gradient(135deg,#ffb6d9,#ffdff0,#fff5fa);
+
+overflow:hidden;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Permission -->
+
+<div class="page active" id="permission">
+
+<div class="card">
+
+<h1>💙 Permission 💙</h1>
+
+<p>
+
+Are you universal wife of your husband? 💙
+
+</p>
+
+<button onclick="openLock()">
+
+YES 💙
+
+</button>
+
+<button onclick="alert('Only the special person can continue 😊')">
+
+NO
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Lock -->
+
+<div class="page" id="lock">
+
+<div class="card">
+
+<h1>🔒 Locked</h1>
+
+<input
+type="password"
+id="pass"
+placeholder="Enter Password">
+
+<button onclick="unlock()">
+
+Unlock
+
+</button>
+
+<div class="error" id="error"></div>
+
+</div>
+
+</div>
+
+<!-- Letter Page -->
+
+<div class="page" id="letter">
+
+<div class="card" style="max-width:700px;height:85vh;overflow:auto;">
+
+<h1>🎂 Happy Birthday 💙</h1>
+
+<p style="font-size:20px;line-height:1.8;text-align:left;white-space:pre-line;">
+
+My respected or dear Wife 🌏 
+at first of all happiest birthday amal jaan amal pagli .........I love you TOOoooooooooooooooooooooooooo muuuuuuchhhhhhhhh my piyaalisiiii ladli bibi 💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙♥️💙amal piyaliisii bibir birthday (🌷14-jan-2010✨) ai din ka amal bibi duniya te asechhe alhamdulillah ✨ jaan ...... Tomal pati onnek besi lucky achhe jano bibi karon tomal pati k allah atto piyaliisii wife diyechhe j nijer patir jonno se everything achhe heheh amal bibi 😗😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😊☺️☺️☺️☺️☺️☺️☺️☺️☺️bas amal ladli inshallah✨♥️💙 amla dujon mile amader lifeline i mean bibi future a khusiya theke bhore dibo ... amal ladli ..tomal pati thakte  tomal kono tension nei bibi kemon .. the special day is your ♥️💙🌷
+
+
+-------------------------
+
+Created by your Husband 💙
+
+</p>
+
+</div>
+
+<div id="hearts"></div>
+
+<div id="balloons"></div>
+
+<button onclick="openPhotoPage()">
+➡️ Next
+</button>
+</div>
+<div class="card" style="max-width:700px;height:85vh;overflow:auto;">
+
+<h1>🎂 Happy Birthday! 🎉</h1>
+
+<p style="font-size:20px;line-height:1.8;text-align:left;">
+Wishing you a wonderful birthday filled with happiness, good health,
+success, and unforgettable memories. May your special day bring lots of
+joy and smiles, and may the year ahead be full of beautiful moments.
+</p>
+
+<p style="margin-top:20px;font-weight:bold;color:#ff1493;">
+✨ Have an amazing birthday! ✨
+</p>
+
+</div>
+
+<div id="hearts"></div>
+<div id="balloons"></div>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+#hearts,#balloons{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:24px;
+animation:heart 7s linear infinite;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:50px;
+animation:balloon 12s linear infinite;
+}
+
+@keyframes heart{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh) rotate(360deg);}
+}
+
+@keyframes balloon{
+0%{transform:translateY(0);}
+100%{transform:translateY(-130vh);}
+}
+#hearts2{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:999;
+}
+
+@keyframes heartFloat{
+0%{
+transform:translateY(0) scale(0.8);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.3);
+opacity:0;
+}
+}
+</style>
+
+<script>
+function openLock(){
+document.getElementById("permission").classList.remove("active");
+document.getElementById("lock").classList.add("active");
+}
+
+function unlock(){
+if(document.getElementById("pass").value==="3014MR"){
+
+document.getElementById("lock").classList.remove("active");
+document.getElementById("letter").classList.add("active");
+
+document.getElementById("music").play();
+
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = Math.random() > 0.5 ? "❤️" : "💙";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (5 + Math.random() * 3) + "s";
+    document.getElementById("hearts2").appendChild(h);
+
+    setTimeout(() => h.remove(), 8000);
+}, 150);
+
+
+setInterval(()=>{
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML="🎈";
+b.style.left=Math.random()*100+"vw";
+document.getElementById("balloons").appendChild(b);
+setTimeout(()=>b.remove(),12000);
+},700);
+
+}else{
+document.getElementById("error").innerHTML="Wrong Password";
+}
+}
+function openPhotoPage(){
+
+document.getElementById("letter").classList.remove("active");
+
+document.getElementById("photoPage").classList.add("active");
+
+document.getElementById("music").pause();
+
+document.getElementById("music2").play();
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>0.5?"❤️":"💙";
+
+h.style.left=Math.random()*100+"vw";
+
+document.getElementById("hearts2").appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+
+},200);
+
+}
+</script>
+
+<!-- Photo Page -->
+
+<div class="page" id="photoPage">
+
+<div class="card" style="max-width:800px;">
+
+<h1>💙 Our Memories 💙</h1>
+
+<img src="photo1.jpg" width="250" style="border-radius:20px;">
+
+<img src="photo2.jpg" width="250" style="border-radius:20px; margin-top:20px;">
+
+</div>
+
+<div id="hearts2"></div>
+
+<audio id="music2" loop>
+<source src="love.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+</body>
+</html>
